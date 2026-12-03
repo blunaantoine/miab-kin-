@@ -234,26 +234,22 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 10px 30px -22px rgb
 .tl-step h3{font-size:1.22rem;margin-bottom:10px}
 .tl-step p{color:var(--muted);font-size:.97rem}
 
-/* ============ TARIFS ============ */
-.pricing{background:var(--paper)}
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.price-card{background:var(--white);border-radius:var(--radius);padding:38px 32px 32px;border:1px solid var(--line);display:flex;flex-direction:column;position:relative;transition:transform .4s var(--ease),box-shadow .4s}
-.price-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
-.price-card.featured{background:var(--slate);color:var(--white);border-color:var(--slate);box-shadow:var(--shadow-lg)}
-.price-card.featured h3,.price-card.featured .price-amount{color:var(--white)}
-.price-card.featured .price-desc,.price-card.featured .price-unit,.price-card.featured .price-amount small{color:rgba(255,255,255,.66)}
-.price-card.featured .price-features{border-top-color:rgba(255,255,255,.14)}
-.price-card.featured .price-features li{color:rgba(255,255,255,.9)}
-.price-badge{position:absolute;top:-14px;left:32px;background:var(--orange);color:var(--ink);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:99px;box-shadow:0 10px 20px -10px rgba(252,94,4,.8)}
-.price-card h3{font-size:1.35rem;margin-bottom:8px}
-.price-desc{color:var(--muted);font-size:.95rem;margin-bottom:28px;min-height:48px}
-.price-amount{font-family:var(--font-display);font-size:clamp(2.4rem,3.6vw,3rem);color:var(--ink);font-weight:700;letter-spacing:-.035em;line-height:1;margin-bottom:8px}
-.price-amount small{font-size:.95rem;color:var(--muted);font-weight:500;font-family:var(--font-body);letter-spacing:0}
-.price-unit{font-size:.9rem;color:var(--muted);margin-bottom:28px}
-.price-features{display:grid;gap:12px;align-content:start;margin-bottom:32px;flex-grow:1;padding-top:26px;border-top:1px solid var(--line)}
-.price-features li{display:flex;gap:12px;align-items:flex-start;font-size:.97rem;color:var(--text)}
-.price-features i{color:var(--orange);margin-top:6px;font-size:.8rem}
-.price-card .btn{width:100%}
+/* ============ GALERIE (CARROUSEL) ============ */
+.gallery{background:var(--paper)}
+.carousel{position:relative;max-width:720px;margin:0 auto;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);background:var(--slate)}
+.car-track{display:flex;transition:transform .65s var(--ease)}
+.car-slide{min-width:100%;aspect-ratio:1/1;position:relative}
+.car-slide img{width:100%;height:100%;object-fit:cover}
+.car-slide img.pos-top{object-position:top center}
+.car-slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:64px 30px 26px;color:var(--white);font-weight:500;font-size:1.02rem;background:linear-gradient(180deg,transparent,rgba(27,33,40,.85));display:flex;align-items:flex-end;gap:12px}
+.car-slide figcaption i{color:var(--orange);flex-shrink:0;margin-bottom:3px}
+.car-nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(27,33,40,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--white);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;z-index:3;transition:background-color .3s,border-color .3s,color .3s,transform .3s var(--ease)}
+.car-nav:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.car-prev{left:18px}
+.car-next{right:18px}
+.car-dots{display:flex;justify-content:center;gap:10px;margin-top:26px}
+.car-dot{width:10px;height:10px;border-radius:99px;border:none;padding:0;background:var(--line-strong);cursor:pointer;transition:width .35s var(--ease),background-color .3s}
+.car-dot.active{width:32px;background:var(--orange)}
 
 /* ============ TÉMOIGNAGES ============ */
 .testimonials{background:var(--ink);color:var(--white);overflow:hidden}
@@ -374,7 +370,7 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
   .chip-a{left:-6%}
   .chip-b{right:-4%}
   .about-visual{margin:0 auto 30px;max-width:440px}
-  .services-grid,.testimonials-grid,.contact-grid,.engagements-grid,.pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .services-grid,.testimonials-grid,.contact-grid,.engagements-grid{grid-template-columns:repeat(2,1fr)}
   .section-head.split{grid-template-columns:1fr;gap:16px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stat:nth-child(3){border-left:0}
@@ -395,7 +391,7 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
   .nav-cta{display:none}
 }
 @media(max-width:720px){
-  .services-grid,.testimonials-grid,.contact-grid,.engagements-grid,.pricing-grid{grid-template-columns:1fr}
+  .services-grid,.testimonials-grid,.contact-grid,.engagements-grid{grid-template-columns:1fr}
   .form-row{grid-template-columns:1fr}
   .timeline{grid-template-columns:1fr;row-gap:34px}
   .timeline::before{display:block;top:28px;bottom:28px;left:28px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line-strong) 0 8px,transparent 8px 16px)}
@@ -408,7 +404,10 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
   .booking-form{padding:32px 22px}
   .booking-form::before{left:22px;right:22px}
   .faq-answer p{padding-right:0}
-  .price-badge{left:24px}
+  .car-nav{width:44px;height:44px}
+  .car-prev{left:10px}
+  .car-next{right:10px}
+  .car-slide figcaption{padding:48px 18px 18px;font-size:.92rem}
 }
 @media(max-width:520px){
   .hero h1{font-size:2.6rem}
@@ -440,7 +439,7 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
       <li><a href="#accueil">Accueil</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#apropos">À propos</a></li>
-      <li><a href="#tarifs">Tarifs</a></li>
+      <li><a href="#galerie">Galerie</a></li>
       <li><a href="#temoignages">Avis</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -653,57 +652,33 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
   </div>
 </section>
 
-<!-- ===== TARIFS ===== -->
-<section class="pricing" id="tarifs">
+<!-- ===== GALERIE (CARROUSEL) ===== -->
+<section class="gallery" id="galerie">
   <div class="container">
     <div class="section-head reveal">
-      <span class="eyebrow">Formules &amp; tarifs</span>
-      <h2 class="section-title">Des formules claires, sans surprise</h2>
-      <p>Choisissez la formule qui correspond à votre situation. Un devis précis vous est fourni après le bilan initial.</p>
+      <span class="eyebrow">Galerie</span>
+      <h2 class="section-title">Le cabinet en images</h2>
+      <p>Découvrez notre univers : l'équipe, nos soins bien-être et l'esprit qui anime Miabé Kiné au quotidien.</p>
     </div>
-    <div class="pricing-grid">
-      <div class="price-card reveal">
-        <h3>Séance à l'unité</h3>
-        <p class="price-desc">Idéal pour un premier bilan ou un soin ponctuel.</p>
-        <div class="price-amount">15 000 <small>FCFA</small></div>
-        <div class="price-unit">par séance · 45 min</div>
-        <ul class="price-features">
-          <li><i class="fa-solid fa-check"></i> Bilan initial complet</li>
-          <li><i class="fa-solid fa-check"></i> Séance de 45 minutes</li>
-          <li><i class="fa-solid fa-check"></i> Conseils personnalisés</li>
-          <li><i class="fa-solid fa-check"></i> Au cabinet</li>
-        </ul>
-        <a href="#rendez-vous" class="btn btn-ghost">Choisir cette formule</a>
+    <div class="carousel reveal reveal-d1" id="carousel" role="region" aria-roledescription="carrousel" aria-label="Galerie photos du cabinet Miabé Kiné" tabindex="0">
+      <div class="car-track" id="carTrack">
+        <figure class="car-slide">
+          <img src="miabé kiné 2.png" alt="Kinésithérapeute de Miabé Kiné, souriante, en tenue du cabinet" class="pos-top" loading="lazy">
+          <figcaption><i class="fa-solid fa-user-doctor"></i> Notre équipe — une prise en charge humaine et professionnelle</figcaption>
+        </figure>
+        <figure class="car-slide">
+          <img src="konunam.png" alt="Gamme de soins bien-être Konunam by Miabé Kiné" loading="lazy">
+          <figcaption><i class="fa-solid fa-spa"></i> Konunam by Miabé Kiné — notre gamme de soins bien-être</figcaption>
+        </figure>
+        <figure class="car-slide">
+          <img src="miabékinetogo.png" alt="Emblème du cabinet Miabé Kiné, Togo" loading="lazy">
+          <figcaption><i class="fa-solid fa-heart-pulse"></i> L'esprit du cabinet — Votre mouvement, notre passion</figcaption>
+        </figure>
       </div>
-      <div class="price-card featured reveal reveal-d1">
-        <span class="price-badge">Le plus choisi</span>
-        <h3>Forfait rééducation</h3>
-        <p class="price-desc">Pour un suivi complet avec des résultats mesurables.</p>
-        <div class="price-amount">120 000 <small>FCFA</small></div>
-        <div class="price-unit">forfait 10 séances · économisez 20%</div>
-        <ul class="price-features">
-          <li><i class="fa-solid fa-check"></i> 10 séances de 45 min</li>
-          <li><i class="fa-solid fa-check"></i> Programme personnalisé</li>
-          <li><i class="fa-solid fa-check"></i> Exercices à domicile</li>
-          <li><i class="fa-solid fa-check"></i> Réévaluation à mi-parcours</li>
-          <li><i class="fa-solid fa-check"></i> Suivi WhatsApp prioritaire</li>
-        </ul>
-        <a href="#rendez-vous" class="btn btn-orange">Choisir cette formule</a>
-      </div>
-      <div class="price-card reveal reveal-d2">
-        <h3>Soins à domicile</h3>
-        <p class="price-desc">Pour les patients à mobilité réduite ou très occupés.</p>
-        <div class="price-amount">25 000 <small>FCFA</small></div>
-        <div class="price-unit">par séance · déplacement inclus</div>
-        <ul class="price-features">
-          <li><i class="fa-solid fa-check"></i> Séance à votre domicile</li>
-          <li><i class="fa-solid fa-check"></i> Matériel apporté</li>
-          <li><i class="fa-solid fa-check"></i> Horaires flexibles</li>
-          <li><i class="fa-solid fa-check"></i> Idéal pour personnes âgées</li>
-        </ul>
-        <a href="#rendez-vous" class="btn btn-ghost">Choisir cette formule</a>
-      </div>
+      <button class="car-nav car-prev" id="carPrev" type="button" aria-label="Image précédente"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="car-nav car-next" id="carNext" type="button" aria-label="Image suivante"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
+    <div class="car-dots" id="carDots"></div>
   </div>
 </section>
 
@@ -825,7 +800,7 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
       </div>
       <div class="faq-item reveal">
         <button class="faq-question" aria-expanded="false">Quels sont vos tarifs et moyens de paiement ? <i class="fa-solid fa-plus" aria-hidden="true"></i></button>
-        <div class="faq-answer"><p>Nos formules sont détaillées dans la section « Tarifs ». Nous acceptons les paiements en espèces et par mobile money. Appelez-nous au +228 98 01 72 55 pour un devis précis.</p></div>
+        <div class="faq-answer"><p>Le tarif dépend du soin et de la formule : séance à l'unité, forfait rééducation ou séance à domicile. Nous acceptons les paiements en espèces et par mobile money. Appelez-nous au +228 98 01 72 55 pour un devis précis.</p></div>
       </div>
     </div>
   </div>
@@ -898,7 +873,7 @@ footer h4{color:var(--white);font-size:.8rem;margin-bottom:22px;font-family:var(
           <li><a href="#accueil">Accueil</a></li>
           <li><a href="#services">Nos services</a></li>
           <li><a href="#apropos">À propos</a></li>
-          <li><a href="#tarifs">Tarifs</a></li>
+          <li><a href="#galerie">Galerie</a></li>
           <li><a href="#rendez-vous">Rendez-vous</a></li>
         </ul>
       </div>
@@ -997,6 +972,66 @@ const counterObs = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.5 });
 document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+/* CARROUSEL GALERIE */
+(() => {
+  const root = document.getElementById('carousel');
+  if (!root) return;
+  const track = document.getElementById('carTrack');
+  const slides = [...track.children];
+  const dotsWrap = document.getElementById('carDots');
+  let index = 0, timer = null;
+
+  slides.forEach((slide, i) => {
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'diapositive');
+    slide.setAttribute('aria-label', (i + 1) + ' sur ' + slides.length);
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'car-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', 'Aller à l\u2019image ' + (i + 1));
+    dot.addEventListener('click', () => { goTo(i); start(); });
+    dotsWrap.appendChild(dot);
+  });
+  const dots = [...dotsWrap.children];
+
+  function goTo(i) {
+    index = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(-' + index * 100 + '%)';
+    dots.forEach((d, k) => d.classList.toggle('active', k === index));
+  }
+  const next = () => goTo(index + 1);
+  const prev = () => goTo(index - 1);
+
+  const stop = () => clearInterval(timer);
+  const start = () => { stop(); if (!reduceMotion) timer = setInterval(next, 5000); };
+
+  document.getElementById('carNext').addEventListener('click', () => { next(); start(); });
+  document.getElementById('carPrev').addEventListener('click', () => { prev(); start(); });
+  start();
+
+  /* Pause au survol et au focus */
+  ['mouseenter', 'focusin'].forEach(ev => root.addEventListener(ev, stop));
+  ['mouseleave', 'focusout'].forEach(ev => root.addEventListener(ev, start));
+
+  /* Flèches du clavier */
+  root.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { next(); start(); }
+    else if (e.key === 'ArrowLeft') { prev(); start(); }
+  });
+
+  /* Balayage tactile */
+  let startX = null;
+  root.addEventListener('touchstart', e => { startX = e.touches[0].clientX; stop(); }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (startX !== null) {
+      const delta = e.changedTouches[0].clientX - startX;
+      if (Math.abs(delta) > 45) (delta < 0 ? next : prev)();
+      startX = null;
+    }
+    start();
+  }, { passive: true });
+})();
 
 /* FAQ */
 document.querySelectorAll('.faq-item').forEach(item => {
